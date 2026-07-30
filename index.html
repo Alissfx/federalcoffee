@@ -1,0 +1,3336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061d34" />
+  <meta name="description" content="Federal Coffee Company — zamanla yarışan kahve, nitelikli çekirdekler, özgün şubeler ve Federal deneyimi." />
+  <title>Federal Coffee Company</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #061d34;
+      --navy-soft: #0d2a49;
+      --ink: #071423;
+      --cream: #f5f0e7;
+      --paper: #fffdf8;
+      --white: #ffffff;
+      --orange: #ef5a2f;
+      --copper: #a66a42;
+      --lavender: #8b5d86;
+      --line: rgba(6, 29, 52, 0.18);
+      --line-light: rgba(255, 255, 255, 0.18);
+      --shadow: 0 28px 80px rgba(6, 29, 52, 0.16);
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --body: "Manrope", Arial, sans-serif;
+      --header-h: 86px;
+      --radius: 28px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--body);
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      color: var(--white);
+      background: var(--orange);
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 99999;
+      left: 16px;
+      top: -60px;
+      padding: 12px 18px;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 999px;
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .noise {
+      position: fixed;
+      z-index: 1200;
+      inset: 0;
+      pointer-events: none;
+      opacity: .035;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+
+    .page-progress {
+      position: fixed;
+      z-index: 1400;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 3px;
+      background: var(--orange);
+      pointer-events: none;
+      transform-origin: left center;
+    }
+
+    .cursor {
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: var(--orange);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width .25s var(--ease), height .25s var(--ease), opacity .2s ease, background .2s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor.is-active {
+      width: 54px;
+      height: 54px;
+      margin: -27px 0 0 -27px;
+      background: var(--white);
+    }
+
+    .container {
+      width: min(1440px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 2px;
+      content: "";
+      background: currentColor;
+    }
+
+    .display-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(64px, 9vw, 150px);
+      font-weight: 800;
+      line-height: .78;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(54px, 7.5vw, 118px);
+      font-weight: 800;
+      line-height: .84;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+
+    .body-large {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(18px, 1.7vw, 27px);
+      line-height: 1.45;
+      letter-spacing: -.03em;
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 0 24px;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color .35s var(--ease), background .35s var(--ease), transform .35s var(--ease);
+    }
+
+    .button::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: var(--orange);
+      transform: translateY(104%);
+      transition: transform .4s var(--ease);
+    }
+
+    .button > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .button:hover::before,
+    .button:focus-visible::before {
+      transform: translateY(0);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      color: var(--white);
+      border-color: var(--orange);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .button--light {
+      color: var(--navy);
+      background: var(--cream);
+      border-color: var(--cream);
+    }
+
+    .button--ghost {
+      color: var(--navy);
+      background: transparent;
+      border-color: rgba(6, 29, 52, .35);
+    }
+
+    .button--ghost::before {
+      background: var(--navy);
+    }
+
+    .icon-button {
+      display: inline-grid;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      place-items: center;
+      color: inherit;
+      background: transparent;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .intro {
+      position: fixed;
+      z-index: 3000;
+      inset: 0;
+      display: grid;
+      color: var(--cream);
+      background: var(--navy);
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .intro__content {
+      position: relative;
+      width: min(920px, calc(100% - 48px));
+      text-align: center;
+    }
+
+    .intro__logo {
+      width: min(640px, 84vw);
+      margin: 0 auto;
+      filter: invert(1) brightness(6);
+      opacity: 0;
+      transform: translateY(34px) scale(.94);
+      animation: introLogo .8s .15s var(--ease) forwards;
+    }
+
+    .intro__line {
+      width: 0;
+      height: 2px;
+      margin: 34px auto 18px;
+      background: var(--orange);
+      animation: introLine 1s .45s var(--ease) forwards;
+    }
+
+    .intro__meta {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,.56);
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: introMeta .7s .75s ease forwards;
+    }
+
+    .intro::before,
+    .intro::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      content: "";
+      background: var(--navy-soft);
+      transform: scaleX(0);
+      animation: introPanels .8s 1.4s var(--ease) forwards;
+    }
+
+    .intro::before {
+      left: 0;
+      transform-origin: left;
+    }
+
+    .intro::after {
+      right: 0;
+      transform-origin: right;
+    }
+
+    .intro.is-finished {
+      pointer-events: none;
+      animation: introExit .75s 1.65s var(--ease) forwards;
+    }
+
+    @keyframes introLogo {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes introLine {
+      to { width: 100%; }
+    }
+
+    @keyframes introMeta {
+      to { opacity: 1; }
+    }
+
+    @keyframes introPanels {
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes introExit {
+      to { opacity: 0; visibility: hidden; transform: scale(1.02); }
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--header-h);
+      color: var(--white);
+      transition: color .35s ease, background .35s ease, border-color .35s ease, transform .35s ease;
+    }
+
+    .site-header.is-scrolled {
+      color: var(--navy);
+      background: rgba(245,240,231,.9);
+      border-bottom: 1px solid rgba(6,29,52,.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .site-header.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    .header__inner {
+      display: grid;
+      height: 100%;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .header__left,
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header__right {
+      justify-content: flex-end;
+    }
+
+    .header__brand {
+      width: 200px;
+      filter: invert(1) brightness(8);
+      transition: filter .35s ease, width .35s ease;
+    }
+
+    .site-header.is-scrolled .header__brand {
+      filter: none;
+      width: 174px;
+    }
+
+    .header-link {
+      position: relative;
+      padding: 10px 0;
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .header-link::after {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 2px;
+      content: "";
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s var(--ease);
+    }
+
+    .header-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 0;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle__icon {
+      display: grid;
+      width: 24px;
+      gap: 5px;
+    }
+
+    .menu-toggle__icon span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transition: transform .3s var(--ease), width .3s var(--ease);
+    }
+
+    .cart-button {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -5px;
+      display: grid;
+      width: 20px;
+      height: 20px;
+      color: var(--white);
+      background: var(--orange);
+      border-radius: 50%;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      z-index: 1800;
+      inset: 0;
+      display: grid;
+      color: var(--cream);
+      background: var(--navy);
+      grid-template-columns: 1fr 1fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .4s ease, visibility .4s ease;
+    }
+
+    .menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-overlay__visual {
+      position: relative;
+      overflow: hidden;
+      background: #031426;
+    }
+
+    .menu-overlay__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .66;
+      transform: scale(1.08);
+      transition: transform 1s var(--ease);
+    }
+
+    .menu-overlay.is-open .menu-overlay__visual img {
+      transform: scale(1);
+    }
+
+    .menu-overlay__visual::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(6,29,52,.55));
+    }
+
+    .menu-overlay__panel {
+      display: flex;
+      min-height: 100vh;
+      padding: 34px clamp(34px, 5vw, 90px);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-overlay__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-overlay__logo {
+      width: 190px;
+      filter: invert(1) brightness(7);
+    }
+
+    .menu-overlay__nav {
+      display: grid;
+      gap: 4px;
+      padding: 60px 0;
+    }
+
+    .menu-overlay__link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      font-family: var(--display);
+      font-size: clamp(44px, 6vw, 92px);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.03em;
+      text-transform: uppercase;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: transform .6s var(--ease), opacity .6s ease, color .25s ease;
+    }
+
+    .menu-overlay.is-open .menu-overlay__link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-overlay.is-open .menu-overlay__link:nth-child(2) { transition-delay: .06s; }
+    .menu-overlay.is-open .menu-overlay__link:nth-child(3) { transition-delay: .12s; }
+    .menu-overlay.is-open .menu-overlay__link:nth-child(4) { transition-delay: .18s; }
+    .menu-overlay.is-open .menu-overlay__link:nth-child(5) { transition-delay: .24s; }
+
+    .menu-overlay__link:hover {
+      color: var(--orange);
+    }
+
+    .menu-overlay__link small {
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .menu-overlay__footer {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      color: var(--white);
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero__bg::before {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(circle at 72% 44%, rgba(239,90,47,.18), transparent 28%),
+        linear-gradient(90deg, rgba(6,29,52,.98) 0%, rgba(6,29,52,.9) 37%, rgba(6,29,52,.35) 70%, rgba(6,29,52,.7) 100%),
+        linear-gradient(0deg, rgba(6,29,52,.7), transparent 48%);
+    }
+
+    .hero__branch-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .78;
+      transform: scale(1.08);
+      animation: heroImageIn 1.8s 1.55s var(--ease) both;
+    }
+
+    @keyframes heroImageIn {
+      to { transform: scale(1); }
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+    }
+
+    .hero__copy {
+      padding: 80px 0 80px;
+    }
+
+    .hero__kicker {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,.72);
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: heroTextIn .8s 1.85s var(--ease) forwards;
+    }
+
+    .hero__kicker::before {
+      width: 42px;
+      height: 2px;
+      content: "";
+      background: var(--orange);
+    }
+
+    .hero__title {
+      max-width: 820px;
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(78px, 10.8vw, 196px);
+      font-weight: 800;
+      line-height: .72;
+      letter-spacing: -.062em;
+      text-transform: uppercase;
+    }
+
+    .hero__title-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero__title-line span {
+      display: block;
+      transform: translateY(110%);
+      animation: heroTitleIn .95s var(--ease) forwards;
+    }
+
+    .hero__title-line:nth-child(1) span { animation-delay: 1.7s; }
+    .hero__title-line:nth-child(2) span { animation-delay: 1.82s; }
+    .hero__title-line:nth-child(3) span { animation-delay: 1.94s; color: var(--orange); }
+
+    @keyframes heroTitleIn {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes heroTextIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero__sub {
+      display: grid;
+      max-width: 690px;
+      margin-top: 42px;
+      grid-template-columns: 1fr auto;
+      gap: 36px;
+      align-items: end;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroTextIn .8s 2.16s var(--ease) forwards;
+    }
+
+    .hero__sub p {
+      margin: 0;
+      color: rgba(255,255,255,.74);
+      font-size: clamp(15px, 1.2vw, 19px);
+      line-height: 1.65;
+    }
+
+    .hero__product-stage {
+      position: relative;
+      display: grid;
+      min-height: 620px;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .hero__orbit {
+      position: absolute;
+      width: min(44vw, 640px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      animation: orbitPulse 5s ease-in-out infinite;
+    }
+
+    .hero__orbit::before,
+    .hero__orbit::after {
+      position: absolute;
+      inset: 9%;
+      content: "";
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+    }
+
+    .hero__orbit::after {
+      inset: 21%;
+    }
+
+    @keyframes orbitPulse {
+      0%,100% { transform: scale(.96); opacity: .65; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    .hero__product {
+      position: relative;
+      z-index: 2;
+      width: min(36vw, 520px);
+      filter: drop-shadow(0 44px 45px rgba(0,0,0,.32));
+      transform-style: preserve-3d;
+      will-change: transform;
+      opacity: 0;
+      animation: productIn 1.2s 2s var(--ease) forwards;
+    }
+
+    @keyframes productIn {
+      from { opacity: 0; transform: translateY(80px) rotate(-6deg) scale(.9); }
+      to { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
+    }
+
+    .hero__product-shadow {
+      position: absolute;
+      z-index: 1;
+      bottom: 13%;
+      width: 52%;
+      height: 8%;
+      border-radius: 50%;
+      background: rgba(0,0,0,.42);
+      filter: blur(22px);
+    }
+
+    .steam {
+      position: absolute;
+      z-index: 3;
+      top: 11%;
+      left: 50%;
+      width: 140px;
+      height: 170px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .steam span {
+      position: absolute;
+      bottom: 0;
+      width: 2px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(to top, transparent, rgba(255,255,255,.48), transparent);
+      filter: blur(3px);
+      opacity: 0;
+      animation: steamRise 3.6s ease-in-out infinite;
+    }
+
+    .steam span:nth-child(1) { left: 25%; animation-delay: 0s; }
+    .steam span:nth-child(2) { left: 50%; animation-delay: 1.1s; }
+    .steam span:nth-child(3) { left: 74%; animation-delay: 2.1s; }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translate3d(0, 20px, 0) scaleY(.7); }
+      20% { opacity: .5; }
+      70% { opacity: .2; }
+      100% { opacity: 0; transform: translate3d(18px, -80px, 0) scaleY(1.2); }
+    }
+
+    .hero__badge {
+      position: absolute;
+      z-index: 5;
+      right: 2%;
+      bottom: 12%;
+      display: grid;
+      width: 132px;
+      height: 132px;
+      padding: 15px;
+      color: var(--navy);
+      background: var(--cream);
+      border-radius: 50%;
+      place-items: center;
+      text-align: center;
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      animation: badgeSpin 18s linear infinite;
+    }
+
+    .hero__badge::after {
+      position: absolute;
+      inset: 8px;
+      content: "";
+      border: 1px dashed rgba(6,29,52,.45);
+      border-radius: 50%;
+    }
+
+    @keyframes badgeSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero__scroll {
+      position: absolute;
+      z-index: 6;
+      bottom: 26px;
+      left: 50%;
+      display: grid;
+      color: rgba(255,255,255,.58);
+      place-items: center;
+      transform: translateX(-50%);
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .hero__scroll::after {
+      width: 1px;
+      height: 52px;
+      margin-top: 12px;
+      content: "";
+      background: linear-gradient(to bottom, var(--orange) 50%, rgba(255,255,255,.12) 50%);
+      background-size: 100% 200%;
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { background-position: 0 100%; }
+      100% { background-position: 0 -100%; }
+    }
+
+    .ticker {
+      overflow: hidden;
+      color: var(--navy);
+      background: var(--orange);
+      border-bottom: 1px solid rgba(6,29,52,.15);
+    }
+
+    .ticker__track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+
+    .ticker__item {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 21px 32px;
+      white-space: nowrap;
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .ticker__dot {
+      width: 7px;
+      height: 7px;
+      background: var(--navy);
+      border-radius: 50%;
+    }
+
+    @keyframes tickerMove {
+      to { transform: translateX(-50%); }
+    }
+
+    .manifesto {
+      position: relative;
+      padding: 150px 0 140px;
+      overflow: hidden;
+    }
+
+    .manifesto__grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .manifesto__sticky {
+      position: sticky;
+      top: 130px;
+    }
+
+    .manifesto__copy {
+      display: grid;
+      gap: 80px;
+    }
+
+    .manifesto__statement {
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .manifesto__statement p {
+      margin: 0;
+      font-size: clamp(28px, 3.6vw, 58px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .manifesto__statement strong {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stat {
+      padding: 26px 0;
+      border-top: 2px solid var(--navy);
+    }
+
+    .stat__number {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(58px, 7vw, 104px);
+      font-weight: 800;
+      line-height: .9;
+      letter-spacing: -.04em;
+    }
+
+    .stat__label {
+      display: block;
+      margin-top: 12px;
+      color: rgba(6,29,52,.62);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .products {
+      position: relative;
+      padding: 135px 0;
+      color: var(--cream);
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .products::before {
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 780px;
+      height: 780px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .products__head {
+      display: grid;
+      margin-bottom: 60px;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .products__head .section-title {
+      max-width: 900px;
+    }
+
+    .product-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .filter-button {
+      padding: 11px 16px;
+      color: rgba(255,255,255,.65);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .25s ease, background .25s ease, border-color .25s ease;
+    }
+
+    .filter-button.is-active,
+    .filter-button:hover {
+      color: var(--navy);
+      background: var(--cream);
+      border-color: var(--cream);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      position: relative;
+      min-height: 640px;
+      padding: 24px;
+      color: var(--navy);
+      background: var(--paper);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transform: translateZ(0);
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .3s ease;
+    }
+
+    .product-card:hover {
+      z-index: 3;
+      box-shadow: 0 36px 80px rgba(0,0,0,.26);
+      transform: translateY(-10px);
+    }
+
+    .product-card.is-hidden {
+      display: none;
+    }
+
+    .product-card__top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .product-card__index,
+    .product-card__origin {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .product-card__origin {
+      color: rgba(6,29,52,.5);
+      text-align: right;
+    }
+
+    .product-card__image-wrap {
+      position: absolute;
+      inset: 74px 22px 116px;
+      display: grid;
+      place-items: center;
+    }
+
+    .product-card__image-wrap::before {
+      position: absolute;
+      width: 88%;
+      aspect-ratio: 1;
+      content: "";
+      background: var(--product-accent, var(--orange));
+      border-radius: 50%;
+      opacity: .08;
+      transform: scale(.82);
+      transition: transform .55s var(--ease), opacity .55s ease;
+    }
+
+    .product-card:hover .product-card__image-wrap::before {
+      opacity: .15;
+      transform: scale(1);
+    }
+
+    .product-card__image {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 28px 24px rgba(6,29,52,.18));
+      transform: translateY(0) rotate(0);
+      transition: transform .6s var(--ease);
+    }
+
+    .product-card:hover .product-card__image {
+      transform: translateY(-12px) rotate(-2deg) scale(1.04);
+    }
+
+    .product-card__bottom {
+      position: absolute;
+      z-index: 3;
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .product-card__title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(35px, 3vw, 55px);
+      font-weight: 800;
+      line-height: .9;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .product-card__notes {
+      margin-top: 9px;
+      color: rgba(6,29,52,.55);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .product-card__price {
+      white-space: nowrap;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .product-card__quick {
+      position: absolute;
+      z-index: 5;
+      right: 24px;
+      top: 72px;
+      display: grid;
+      width: 52px;
+      height: 52px;
+      color: var(--white);
+      background: var(--navy);
+      border: 0;
+      border-radius: 50%;
+      place-items: center;
+      cursor: pointer;
+      transform: scale(0);
+      transition: transform .35s var(--ease), background .25s ease;
+    }
+
+    .product-card:hover .product-card__quick {
+      transform: scale(1);
+    }
+
+    .product-card__quick:hover {
+      background: var(--orange);
+    }
+
+    .selector {
+      padding: 140px 0;
+      background: var(--paper);
+    }
+
+    .selector__grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 84px;
+      align-items: center;
+    }
+
+    .selector__controls {
+      margin-top: 42px;
+    }
+
+    .selector__question {
+      margin-bottom: 30px;
+    }
+
+    .selector__label {
+      display: flex;
+      margin-bottom: 14px;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .range {
+      width: 100%;
+      height: 4px;
+      appearance: none;
+      background: rgba(6,29,52,.16);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    .range::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      appearance: none;
+      background: var(--orange);
+      border: 4px solid var(--paper);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--navy);
+      cursor: grab;
+    }
+
+    .range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      background: var(--orange);
+      border: 4px solid var(--paper);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--navy);
+      cursor: grab;
+    }
+
+    .selector__result {
+      position: relative;
+      min-height: 670px;
+      color: var(--cream);
+      background: var(--navy);
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .selector__result::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(circle at 70% 38%, rgba(239,90,47,.22), transparent 28%),
+        linear-gradient(140deg, transparent 0 65%, rgba(255,255,255,.05));
+    }
+
+    .selector__result-copy {
+      position: absolute;
+      z-index: 3;
+      top: 34px;
+      right: 34px;
+      left: 34px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .selector__result-copy span {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .selector__result-product {
+      position: absolute;
+      top: 9%;
+      right: 0;
+      bottom: 15%;
+      left: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .selector__result-product img {
+      width: min(72%, 500px);
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 44px 40px rgba(0,0,0,.34));
+      transition: opacity .35s ease, transform .55s var(--ease);
+    }
+
+    .selector__result-product.is-changing img {
+      opacity: 0;
+      transform: translateY(30px) scale(.94);
+    }
+
+    .selector__result-info {
+      position: absolute;
+      z-index: 3;
+      right: 34px;
+      bottom: 34px;
+      left: 34px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .selector__result-name {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(46px, 5.5vw, 84px);
+      font-weight: 800;
+      line-height: .82;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .selector__result-note {
+      margin-top: 10px;
+      color: rgba(255,255,255,.58);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .experience {
+      position: relative;
+      padding: 150px 0;
+      color: var(--white);
+      background: #0b0e12;
+      overflow: hidden;
+    }
+
+    .experience__bg {
+      position: absolute;
+      inset: 0;
+      opacity: .5;
+    }
+
+    .experience__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      will-change: transform;
+    }
+
+    .experience__bg::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, #09101a 0 35%, rgba(9,16,26,.5) 65%, #09101a 100%);
+    }
+
+    .experience__content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      min-height: 720px;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+    }
+
+    .experience__copy {
+      max-width: 700px;
+    }
+
+    .experience__copy .section-title {
+      margin-bottom: 32px;
+    }
+
+    .experience__copy p {
+      max-width: 540px;
+      margin: 0 0 34px;
+      color: rgba(255,255,255,.68);
+      font-size: 17px;
+      line-height: 1.72;
+    }
+
+    .experience__cards {
+      display: grid;
+      max-width: 570px;
+      margin-left: auto;
+      gap: 12px;
+    }
+
+    .experience-card {
+      display: grid;
+      padding: 24px;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+      transition: background .3s ease, transform .3s var(--ease);
+    }
+
+    .experience-card:hover {
+      background: rgba(255,255,255,.14);
+      transform: translateX(-8px);
+    }
+
+    .experience-card__num {
+      color: var(--orange);
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .experience-card__title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    .experience-card__text {
+      margin: 5px 0 0;
+      color: rgba(255,255,255,.52);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .branches {
+      padding: 145px 0;
+      background: var(--cream);
+    }
+
+    .branches__head {
+      display: grid;
+      margin-bottom: 54px;
+      grid-template-columns: 1fr .55fr;
+      gap: 50px;
+      align-items: end;
+    }
+
+    .branches__head p {
+      margin: 0 0 10px;
+      color: rgba(6,29,52,.62);
+      line-height: 1.7;
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .branch-card {
+      position: relative;
+      min-height: 560px;
+      color: var(--white);
+      border-radius: 28px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .branch-card:nth-child(1) { grid-column: span 7; }
+    .branch-card:nth-child(2) { grid-column: span 5; }
+    .branch-card:nth-child(3) { grid-column: span 5; }
+    .branch-card:nth-child(4) { grid-column: span 7; }
+
+    .branch-card img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s var(--ease), filter .5s ease;
+    }
+
+    .branch-card::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(to top, rgba(6,29,52,.94), rgba(6,29,52,.08) 65%);
+    }
+
+    .branch-card:hover img {
+      filter: saturate(1.12);
+      transform: scale(1.05);
+    }
+
+    .branch-card__content {
+      position: absolute;
+      right: 30px;
+      bottom: 28px;
+      left: 30px;
+    }
+
+    .branch-card__city {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,.6);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .branch-card__title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(46px, 5vw, 78px);
+      font-weight: 800;
+      line-height: .86;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .branch-card__meta {
+      display: flex;
+      margin-top: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .services {
+      padding: 140px 0;
+      color: var(--cream);
+      background: var(--orange);
+    }
+
+    .services__head {
+      max-width: 1020px;
+      margin-bottom: 70px;
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 470px;
+      padding: 30px;
+      color: var(--navy);
+      background: var(--cream);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: transform .4s var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .service-card__number {
+      display: block;
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .service-card__title {
+      max-width: 330px;
+      margin: 48px 0 0;
+      font-family: var(--display);
+      font-size: clamp(54px, 5vw, 78px);
+      font-weight: 800;
+      line-height: .84;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .service-card__text {
+      position: absolute;
+      right: 30px;
+      bottom: 30px;
+      left: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .service-card__text p {
+      max-width: 310px;
+      margin: 0;
+      color: rgba(6,29,52,.62);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .service-card__art {
+      position: absolute;
+      top: 14px;
+      right: -28px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(6,29,52,.16);
+      border-radius: 50%;
+    }
+
+    .service-card__art::before,
+    .service-card__art::after {
+      position: absolute;
+      inset: 20%;
+      content: "";
+      border: 1px solid rgba(6,29,52,.12);
+      border-radius: 50%;
+    }
+
+    .service-card__art::after {
+      inset: 40%;
+      background: var(--orange);
+      border: 0;
+    }
+
+    .newsletter {
+      padding: 120px 0;
+      color: var(--cream);
+      background: var(--navy);
+    }
+
+    .newsletter__grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 90px;
+      align-items: end;
+    }
+
+    .newsletter__form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .newsletter__input-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.35);
+    }
+
+    .newsletter__input {
+      width: 100%;
+      color: var(--white);
+      background: transparent;
+      border: 0;
+      outline: none;
+      font-family: var(--display);
+      font-size: clamp(30px, 4vw, 62px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      text-transform: uppercase;
+    }
+
+    .newsletter__input::placeholder {
+      color: rgba(255,255,255,.28);
+    }
+
+    .newsletter__note {
+      margin: 0;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .site-footer {
+      padding: 84px 0 24px;
+      color: var(--cream);
+      background: #031426;
+    }
+
+    .footer__top {
+      display: grid;
+      padding-bottom: 76px;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .footer__logo {
+      width: min(520px, 100%);
+      filter: invert(1) brightness(8);
+    }
+
+    .footer__address {
+      max-width: 420px;
+      margin-top: 30px;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer__links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+
+    .footer__group h3 {
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.4);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .footer__group a {
+      display: block;
+      width: max-content;
+      margin: 8px 0;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: color .2s ease, transform .2s ease;
+    }
+
+    .footer__group a:hover {
+      color: var(--orange);
+      transform: translateX(5px);
+    }
+
+    .footer__bottom {
+      display: flex;
+      padding-top: 22px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(255,255,255,.38);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      z-index: 1900;
+      top: 0;
+      right: 0;
+      width: min(520px, 100%);
+      height: 100%;
+      color: var(--navy);
+      background: var(--paper);
+      box-shadow: -30px 0 80px rgba(6,29,52,.2);
+      transform: translateX(105%);
+      transition: transform .55s var(--ease);
+    }
+
+    .cart-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .cart-backdrop {
+      position: fixed;
+      z-index: 1850;
+      inset: 0;
+      background: rgba(3,20,38,.55);
+      opacity: 0;
+      visibility: hidden;
+      backdrop-filter: blur(8px);
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    .cart-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer__inner {
+      display: flex;
+      height: 100%;
+      padding: 26px;
+      flex-direction: column;
+    }
+
+    .cart-drawer__head {
+      display: flex;
+      padding-bottom: 22px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-drawer__title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 44px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cart-drawer__items {
+      display: grid;
+      padding: 18px 0;
+      overflow-y: auto;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: grid;
+      padding: 12px;
+      grid-template-columns: 90px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: var(--cream);
+      border-radius: 16px;
+    }
+
+    .cart-item img {
+      width: 90px;
+      height: 100px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .cart-item__name {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .cart-item__price {
+      display: block;
+      margin-top: 6px;
+      color: rgba(6,29,52,.55);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cart-item__remove {
+      color: var(--navy);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .cart-empty {
+      padding: 60px 20px;
+      color: rgba(6,29,52,.5);
+      text-align: center;
+    }
+
+    .cart-drawer__footer {
+      margin-top: auto;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .cart-total {
+      display: flex;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cart-drawer__footer .button {
+      width: 100%;
+    }
+
+    .product-modal {
+      position: fixed;
+      z-index: 1950;
+      inset: 0;
+      display: grid;
+      padding: 30px;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    .product-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .product-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(3,20,38,.78);
+      backdrop-filter: blur(16px);
+    }
+
+    .product-modal__dialog {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: min(1100px, 100%);
+      max-height: calc(100svh - 60px);
+      color: var(--navy);
+      background: var(--paper);
+      border-radius: 32px;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,.35);
+      transform: translateY(30px) scale(.97);
+      transition: transform .45s var(--ease);
+    }
+
+    .product-modal.is-open .product-modal__dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .product-modal__visual {
+      position: relative;
+      display: grid;
+      min-height: 620px;
+      background: var(--cream);
+      place-items: center;
+    }
+
+    .product-modal__visual::before {
+      position: absolute;
+      width: 68%;
+      aspect-ratio: 1;
+      content: "";
+      background: var(--modal-accent, var(--orange));
+      border-radius: 50%;
+      opacity: .11;
+    }
+
+    .product-modal__visual img {
+      position: relative;
+      z-index: 2;
+      width: 76%;
+      max-height: 520px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 35px 28px rgba(6,29,52,.22));
+    }
+
+    .product-modal__content {
+      display: flex;
+      padding: 42px;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .product-modal__origin {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .product-modal__title {
+      margin: 15px 0 18px;
+      font-family: var(--display);
+      font-size: clamp(58px, 7vw, 92px);
+      font-weight: 800;
+      line-height: .8;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+
+    .product-modal__desc {
+      margin: 0;
+      color: rgba(6,29,52,.62);
+      line-height: 1.75;
+    }
+
+    .product-modal__meta {
+      display: grid;
+      margin: 30px 0;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .product-modal__meta div {
+      padding: 18px 0;
+    }
+
+    .product-modal__meta div + div {
+      padding-left: 22px;
+      border-left: 1px solid var(--line);
+    }
+
+    .product-modal__meta small {
+      display: block;
+      color: rgba(6,29,52,.45);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .product-modal__meta strong {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--display);
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .product-modal__actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .product-modal__close {
+      position: absolute;
+      z-index: 5;
+      top: 20px;
+      right: 20px;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      color: var(--navy);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 2200;
+      right: 24px;
+      bottom: 24px;
+      max-width: 360px;
+      padding: 16px 20px;
+      color: var(--white);
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .75s ease, transform .85s var(--ease);
+    }
+
+    [data-reveal="left"] {
+      transform: translateX(-38px);
+    }
+
+    [data-reveal="right"] {
+      transform: translateX(38px);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0,0,0);
+    }
+
+    @media (max-width: 1200px) {
+      .hero__grid {
+        grid-template-columns: 1.05fr .95fr;
+      }
+
+      .hero__title {
+        font-size: clamp(74px, 11vw, 150px);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-card {
+        min-height: 610px;
+      }
+
+      .services__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --header-h: 76px;
+      }
+
+      .container {
+        width: min(100% - 32px, 1440px);
+      }
+
+      .header__inner {
+        grid-template-columns: 1fr auto 1fr;
+      }
+
+      .header-link {
+        display: none;
+      }
+
+      .header__brand,
+      .site-header.is-scrolled .header__brand {
+        width: 140px;
+      }
+
+      .menu-overlay {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-overlay__visual {
+        display: none;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1fr;
+        align-content: center;
+      }
+
+      .hero__copy {
+        padding: 110px 0 20px;
+      }
+
+      .hero__title {
+        font-size: clamp(70px, 20vw, 132px);
+      }
+
+      .hero__sub {
+        max-width: 100%;
+      }
+
+      .hero__product-stage {
+        min-height: 510px;
+        margin-top: -30px;
+      }
+
+      .hero__product {
+        width: min(70vw, 440px);
+      }
+
+      .hero__orbit {
+        width: min(84vw, 560px);
+      }
+
+      .hero__badge {
+        right: 0;
+        bottom: 8%;
+        width: 104px;
+        height: 104px;
+        font-size: 11px;
+      }
+
+      .hero__scroll {
+        display: none;
+      }
+
+      .manifesto__grid,
+      .selector__grid,
+      .experience__content,
+      .newsletter__grid,
+      .footer__top {
+        grid-template-columns: 1fr;
+      }
+
+      .manifesto__sticky {
+        position: static;
+      }
+
+      .manifesto__copy {
+        gap: 50px;
+      }
+
+      .products__head,
+      .branches__head {
+        grid-template-columns: 1fr;
+      }
+
+      .product-filters {
+        justify-content: flex-start;
+      }
+
+      .selector__result {
+        min-height: 630px;
+      }
+
+      .experience__content {
+        gap: 60px;
+      }
+
+      .experience__cards {
+        max-width: none;
+        margin-left: 0;
+      }
+
+      .branch-card,
+      .branch-card:nth-child(n) {
+        grid-column: span 12;
+      }
+
+      .branch-card {
+        min-height: 500px;
+      }
+
+      .newsletter__grid {
+        gap: 54px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 24px);
+      }
+
+      .cursor {
+        display: none;
+      }
+
+      .site-header {
+        height: 68px;
+      }
+
+      .menu-toggle span:last-child {
+        display: none;
+      }
+
+      .header__brand,
+      .site-header.is-scrolled .header__brand {
+        width: 112px;
+      }
+
+      .header__right .button {
+        display: none;
+      }
+
+      .header__right {
+        gap: 6px;
+      }
+
+      .icon-button {
+        width: 42px;
+        height: 42px;
+      }
+
+      .menu-overlay__panel {
+        padding: 20px;
+      }
+
+      .menu-overlay__logo {
+        width: 130px;
+      }
+
+      .menu-overlay__link {
+        font-size: clamp(42px, 15vw, 70px);
+      }
+
+      .menu-overlay__footer {
+        display: block;
+      }
+
+      .menu-overlay__footer span {
+        display: block;
+        margin-top: 10px;
+      }
+
+      .hero__copy {
+        padding-top: 118px;
+      }
+
+      .hero__kicker {
+        margin-bottom: 18px;
+        font-size: 11px;
+      }
+
+      .hero__title {
+        font-size: clamp(66px, 22vw, 102px);
+      }
+
+      .hero__sub {
+        margin-top: 26px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .hero__sub .button {
+        width: max-content;
+      }
+
+      .hero__product-stage {
+        min-height: 410px;
+        margin-top: -18px;
+      }
+
+      .hero__product {
+        width: min(82vw, 360px);
+      }
+
+      .hero__badge {
+        display: none;
+      }
+
+      .ticker__item {
+        padding: 16px 22px;
+        font-size: 17px;
+      }
+
+      .manifesto,
+      .products,
+      .selector,
+      .experience,
+      .branches,
+      .services {
+        padding: 96px 0;
+      }
+
+      .display-title,
+      .section-title {
+        font-size: clamp(54px, 18vw, 84px);
+      }
+
+      .manifesto__statement p {
+        font-size: 29px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .products__head {
+        margin-bottom: 36px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card {
+        min-height: 560px;
+      }
+
+      .product-card__quick {
+        transform: scale(1);
+      }
+
+      .selector__grid {
+        gap: 48px;
+      }
+
+      .selector__result {
+        min-height: 540px;
+        border-radius: 28px;
+      }
+
+      .selector__result-copy,
+      .selector__result-info {
+        right: 22px;
+        left: 22px;
+      }
+
+      .selector__result-copy {
+        top: 22px;
+      }
+
+      .selector__result-info {
+        bottom: 22px;
+      }
+
+      .selector__result-name {
+        font-size: 48px;
+      }
+
+      .experience__content {
+        min-height: auto;
+      }
+
+      .experience-card {
+        padding: 18px;
+        grid-template-columns: auto 1fr;
+      }
+
+      .experience-card > span:last-child {
+        display: none;
+      }
+
+      .branch-card {
+        min-height: 430px;
+      }
+
+      .branch-card__content {
+        right: 22px;
+        bottom: 22px;
+        left: 22px;
+      }
+
+      .branch-card__meta {
+        display: block;
+      }
+
+      .branch-card__meta .icon-button {
+        margin-top: 14px;
+      }
+
+      .service-card {
+        min-height: 400px;
+        padding: 24px;
+      }
+
+      .service-card__title {
+        margin-top: 40px;
+        font-size: 60px;
+      }
+
+      .service-card__text {
+        right: 24px;
+        bottom: 24px;
+        left: 24px;
+      }
+
+      .footer__links {
+        grid-template-columns: 1fr;
+      }
+
+      .footer__bottom {
+        display: block;
+      }
+
+      .footer__bottom span {
+        display: block;
+        margin-top: 10px;
+      }
+
+      .product-modal {
+        padding: 10px;
+      }
+
+      .product-modal__dialog {
+        max-height: calc(100svh - 20px);
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+
+      .product-modal__visual {
+        min-height: 330px;
+      }
+
+      .product-modal__visual img {
+        width: 58%;
+        max-height: 290px;
+      }
+
+      .product-modal__content {
+        padding: 28px 22px;
+      }
+
+      .product-modal__title {
+        font-size: 58px;
+      }
+
+      .product-modal__actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <div class="intro" aria-hidden="true">
+    <div class="intro__content">
+      <img class="intro__logo" src="assets/logo.webp" alt="" />
+      <div class="intro__line"></div>
+      <div class="intro__meta">
+        <span>Australian Coffee Roasters</span>
+        <span>Est. 2015</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <div class="header__left">
+        <button class="menu-toggle interactive" type="button" aria-controls="menuOverlay" aria-expanded="false">
+          <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+          <span>Menü</span>
+        </button>
+        <a class="header-link" href="#products">Kahveler</a>
+      </div>
+
+      <a href="#top" aria-label="Federal ana sayfa">
+        <img class="header__brand" src="assets/logo.webp" alt="Federal" />
+      </a>
+
+      <div class="header__right">
+        <a class="header-link" href="#branches">Şubeler</a>
+        <button class="icon-button cart-button interactive" id="cartButton" type="button" aria-label="Sepeti aç">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a class="button button--light interactive" href="https://federal.coffee/urunler" target="_blank" rel="noreferrer"><span>Online Mağaza</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-overlay__visual">
+      <img src="assets/nisantasi.webp" alt="Federal Nişantaşı iç mekânı" />
+    </div>
+    <div class="menu-overlay__panel">
+      <div class="menu-overlay__top">
+        <img class="menu-overlay__logo" src="assets/logo.webp" alt="Federal" />
+        <button class="icon-button interactive" id="menuClose" type="button" aria-label="Menüyü kapat">✕</button>
+      </div>
+      <nav class="menu-overlay__nav" aria-label="Ana menü">
+        <a class="menu-overlay__link" href="#products"><span>Kahveler</span><small>01</small></a>
+        <a class="menu-overlay__link" href="#selector"><span>Kahveni Bul</span><small>02</small></a>
+        <a class="menu-overlay__link" href="#branches"><span>Şubeler</span><small>03</small></a>
+        <a class="menu-overlay__link" href="#services"><span>Federal Dünya</span><small>04</small></a>
+        <a class="menu-overlay__link" href="#newsletter"><span>İletişim</span><small>05</small></a>
+      </nav>
+      <div class="menu-overlay__footer">
+        <span>Nişantaşı Ihlamur Yolu Sokak No:85, Şişli / İstanbul</span>
+        <span>© Federal Coffee Company</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <img class="hero__branch-image" src="assets/galata.webp" alt="" />
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__kicker">Nitelikli kahve · 2015’ten beri</div>
+          <h1 class="hero__title">
+            <span class="hero__title-line"><span>Zamanla</span></span>
+            <span class="hero__title-line"><span>Yarışan</span></span>
+            <span class="hero__title-line"><span>Kahve.</span></span>
+          </h1>
+          <div class="hero__sub">
+            <p>Çekirdeğin kaynağından kavurma profiline, demlemeden son yuduma kadar her saniyenin karakter yarattığı Federal deneyimi.</p>
+            <a class="button button--light interactive" href="#products"><span>Kahveleri keşfet</span><span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <div class="hero__product-stage" id="heroStage" aria-label="Melbourne Blend kahve paketi">
+          <div class="hero__orbit" aria-hidden="true"></div>
+          <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="hero__product-shadow" aria-hidden="true"></div>
+          <img class="hero__product" id="heroProduct" src="assets/melbourne.webp" alt="Federal Melbourne Blend 250 gram kahve paketi" />
+          <div class="hero__badge" aria-hidden="true">Microlot Roasting · 100% Arabica ·</div>
+        </div>
+      </div>
+
+      <div class="hero__scroll">Aşağı kaydır</div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__item"><span>Australian Coffee Roasters</span><span class="ticker__dot"></span><span>Federal Coffee Company</span><span class="ticker__dot"></span><span>Kahve · Yemek · Kokteyl</span><span class="ticker__dot"></span></div>
+        <div class="ticker__item"><span>Australian Coffee Roasters</span><span class="ticker__dot"></span><span>Federal Coffee Company</span><span class="ticker__dot"></span><span>Kahve · Yemek · Kokteyl</span><span class="ticker__dot"></span></div>
+      </div>
+    </div>
+
+    <section class="manifesto">
+      <div class="container manifesto__grid">
+        <div class="manifesto__sticky" data-reveal="left">
+          <div class="eyebrow">Federal yaklaşımı</div>
+          <h2 class="display-title">Bir fincandan fazlası.</h2>
+        </div>
+
+        <div class="manifesto__copy">
+          <div class="manifesto__statement" data-reveal>
+            <p>Federal için kahve yalnızca bir ürün değil; <strong>üretimden servise kadar yönetilen bir deneyim.</strong> Her çekirdek, kendi karakterini koruyacak biçimde kavrulur ve anlatılır.</p>
+          </div>
+
+          <div class="stats" data-reveal>
+            <div class="stat">
+              <span class="stat__number" data-count="12">0</span>
+              <span class="stat__label">12+ şube</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number" data-count="70">0</span>
+              <span class="stat__label">70+ danışmanlık</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number" data-count="200">0</span>
+              <span class="stat__label">200+ barista & barmen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="products__head">
+          <div data-reveal>
+            <div class="eyebrow">Kavrulmuş seçkiler</div>
+            <h2 class="section-title">Karakterini seç.</h2>
+          </div>
+          <div class="product-filters" data-reveal="right" role="group" aria-label="Ürün filtreleri">
+            <button class="filter-button is-active" type="button" data-filter="all">Tümü</button>
+            <button class="filter-button" type="button" data-filter="fruit">Meyvemsi</button>
+            <button class="filter-button" type="button" data-filter="balanced">Dengeli</button>
+            <button class="filter-button" type="button" data-filter="soft">Yumuşak</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card interactive" data-id="kenya" data-category="fruit" style="--product-accent:#ef5a2f" data-reveal>
+            <div class="product-card__top"><span class="product-card__index">01 / 06</span><span class="product-card__origin">Kenya · Ruiri II</span></div>
+            <button class="product-card__quick" type="button" aria-label="Kenya kahvesini sepete ekle" data-add="kenya">+</button>
+            <div class="product-card__image-wrap"><img class="product-card__image" src="assets/kenya.webp" alt="Federal x HÜÜP Kenya AA kahve paketi" loading="lazy" /></div>
+            <div class="product-card__bottom"><div><h3 class="product-card__title">Kenya AA</h3><div class="product-card__notes">Canlı · Meyvemsi · Fermente</div></div><span class="product-card__price">₺720</span></div>
+          </article>
+
+          <article class="product-card interactive" data-id="colombia" data-category="balanced" style="--product-accent:#b56834" data-reveal>
+            <div class="product-card__top"><span class="product-card__index">02 / 06</span><span class="product-card__origin">Colombia · Supremo</span></div>
+            <button class="product-card__quick" type="button" aria-label="Colombia kahvesini sepete ekle" data-add="colombia">+</button>
+            <div class="product-card__image-wrap"><img class="product-card__image" src="assets/colombia.webp" alt="Federal x HÜÜP Colombia Supremo kahve paketi" loading="lazy" /></div>
+            <div class="product-card__bottom"><div><h3 class="product-card__title">Colombia Supremo</h3><div class="product-card__notes">Kakao · Karamel · Dengeli</div></div><span class="product-card__price">₺720</span></div>
+          </article>
+
+          <article class="product-card interactive" data-id="melbourne" data-category="soft" style="--product-accent:#c3561d" data-reveal>
+            <div class="product-card__top"><span class="product-card__index">03 / 06</span><span class="product-card__origin">Doğu Afrika · Orta Amerika</span></div>
+            <button class="product-card__quick" type="button" aria-label="Melbourne Blend kahvesini sepete ekle" data-add="melbourne">+</button>
+            <div class="product-card__image-wrap"><img class="product-card__image" src="assets/melbourne.webp" alt="Federal Melbourne Blend kahve paketi" loading="lazy" /></div>
+            <div class="product-card__bottom"><div><h3 class="product-card__title">Melbourne Blend</h3><div class="product-card__notes">Çikolata · Çiçek · Yumuşak</div></div><span class="product-card__price">₺590</span></div>
+          </article>
+
+          <article class="product-card interactive" data-id="nomad" data-category="balanced" style="--product-accent:#242231" data-reveal>
+            <div class="product-card__top"><span class="product-card__index">04 / 06</span><span class="product-card__origin">Federal harmanı</span></div>
+            <button class="product-card__quick" type="button" aria-label="Nomad Blend kahvesini sepete ekle" data-add="nomad">+</button>
+            <div class="product-card__image-wrap"><img class="product-card__image" src="assets/nomad.webp" alt="Federal Nomad Blend kahve paketi" loading="lazy" /></div>
+            <div class="product-card__bottom"><div><h3 class="product-card__title">Nomad Blend</h3><div class="product-card__notes">Yoğun · Tatlı · Dengeli</div></div><span class="product-card__price">₺665</span></div>
+          </article>
+
+          <article class="product-card interactive" data-id="filter" data-category="soft" style="--product-accent:#d5aa54" data-reveal>
+            <div class="product-card__top"><span class="product-card__index">05 / 06</span><span class="product-card__origin">Filtre demleme</span></div>
+            <button class="product-card__quick" type="button" aria-label="Filtre Blend kahvesini sepete ekle" data-add="filter">+</button>
+            <div class="product-card__image-wrap"><img class="product-card__image" src="assets/filter.webp" alt="Federal Filtre Blend kahve paketi" loading="lazy" /></div>
+            <div class="product-card__bottom"><div><h3 class="product-card__title">Filtre Blend</h3><div class="product-card__notes">Temiz · Dengeli · Günlük</div></div><span class="product-card__price">₺560</span></div>
+          </article>
+
+          <article class="product-card interactive" data-id="decaf" data-category="soft" style="--product-accent:#95558e" data-reveal>
+            <div class="product-card__top"><span class="product-card__index">06 / 06</span><span class="product-card__origin">Bolivia · Decaf</span></div>
+            <button class="product-card__quick" type="button" aria-label="Bolivia Decaf kahvesini sepete ekle" data-add="decaf">+</button>
+            <div class="product-card__image-wrap"><img class="product-card__image" src="assets/decaf.webp" alt="Federal Bolivia Decaf kahve paketi" loading="lazy" /></div>
+            <div class="product-card__bottom"><div><h3 class="product-card__title">Bolivia Decaf</h3><div class="product-card__notes">Kafeinsiz · Yumuşak · Tatlı</div></div><span class="product-card__price">₺725</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="selector" id="selector">
+      <div class="container selector__grid">
+        <div data-reveal="left">
+          <div class="eyebrow">Kahve eşleştirici</div>
+          <h2 class="section-title">Damak tadına göre Federal.</h2>
+          <p class="body-large" style="margin-top:28px;color:rgba(6,29,52,.62)">Yoğunluk, meyvemsi karakter ve kavrum tercihini ayarla; sana en yakın Federal kahvesini bul.</p>
+
+          <div class="selector__controls">
+            <div class="selector__question">
+              <div class="selector__label"><span>Yoğunluk</span><span id="strengthValue">Orta</span></div>
+              <input class="range" id="strengthRange" type="range" min="0" max="100" value="52" aria-label="Yoğunluk" />
+            </div>
+            <div class="selector__question">
+              <div class="selector__label"><span>Meyvemsi karakter</span><span id="fruitValue">Dengeli</span></div>
+              <input class="range" id="fruitRange" type="range" min="0" max="100" value="42" aria-label="Meyvemsi karakter" />
+            </div>
+            <div class="selector__question">
+              <div class="selector__label"><span>Kavrum</span><span id="roastValue">Orta</span></div>
+              <input class="range" id="roastRange" type="range" min="0" max="100" value="48" aria-label="Kavrum" />
+            </div>
+          </div>
+        </div>
+
+        <div class="selector__result" data-reveal="right">
+          <div class="selector__result-copy"><span>Senin Federal’in</span><span id="matchPercent">%92 eşleşme</span></div>
+          <div class="selector__result-product" id="selectorProduct"><img id="selectorImage" src="assets/melbourne.webp" alt="Önerilen kahve" /></div>
+          <div class="selector__result-info">
+            <div><h3 class="selector__result-name" id="selectorName">Melbourne Blend</h3><div class="selector__result-note" id="selectorNotes">Çikolata · Çiçek · Yumuşak</div></div>
+            <button class="icon-button interactive" id="selectorAdd" type="button" aria-label="Önerilen kahveyi sepete ekle">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience">
+      <div class="experience__bg" aria-hidden="true"><img id="experienceImage" src="assets/nisantasi.webp" alt="" /></div>
+      <div class="container experience__content">
+        <div class="experience__copy" data-reveal="left">
+          <div class="eyebrow">Günün her saati</div>
+          <h2 class="section-title">Kahveden geceye.</h2>
+          <p>Federal şubeleri sabah nitelikli kahve ve brunch ile başlayan, gün içinde mutfağa, akşam ise imza kokteyllere uzanan yaşayan mekânlar olarak tasarlanıyor.</p>
+          <a class="button button--light interactive" href="#branches"><span>Şubeleri keşfet</span><span>↘</span></a>
+        </div>
+
+        <div class="experience__cards" data-reveal="right">
+          <article class="experience-card" data-experience-image="assets/galata.webp"><span class="experience-card__num">01</span><div><h3 class="experience-card__title">Specialty Coffee</h3><p class="experience-card__text">Seçili çekirdekler, kontrollü kavrum ve doğru demleme.</p></div><span>↗</span></article>
+          <article class="experience-card" data-experience-image="assets/bilkent.webp"><span class="experience-card__num">02</span><div><h3 class="experience-card__title">Kitchen</h3><p class="experience-card__text">Brunch’tan dünya mutfağına uzanan gün boyu menü.</p></div><span>↗</span></article>
+          <article class="experience-card" data-experience-image="assets/nisantasi.webp"><span class="experience-card__num">03</span><div><h3 class="experience-card__title">Cocktails</h3><p class="experience-card__text">Kendi karakterine sahip imza karışımlar ve gece ritmi.</p></div><span>↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="branches" id="branches">
+      <div class="container">
+        <div class="branches__head">
+          <div data-reveal><div class="eyebrow">Federal noktaları</div><h2 class="section-title">Her şubenin kendi hikâyesi var.</h2></div>
+          <p data-reveal="right">Galata’nın tarihi dokusundan Nişantaşı’nın gün boyu yaşayan atmosferine, Çanakkale Kordon’un deniz manzarasından Bilkent’in şehir ritmine kadar her nokta farklı bir Federal yorumu sunuyor.</p>
+        </div>
+
+        <div class="branch-grid">
+          <article class="branch-card interactive" data-reveal>
+            <img src="assets/galata.webp" alt="Federal Galata şubesi" loading="lazy" />
+            <div class="branch-card__content"><span class="branch-card__city">İstanbul · 2015</span><h3 class="branch-card__title">Galata</h3><div class="branch-card__meta"><span>İlk şube · Tarihi doku · Gün boyu mutfak</span><a class="icon-button" href="https://federal.coffee/pages/federalgalata" target="_blank" rel="noreferrer" aria-label="Federal Galata detayları">↗</a></div></div>
+          </article>
+
+          <article class="branch-card interactive" data-reveal>
+            <img src="assets/nisantasi.webp" alt="Federal Nişantaşı şubesi" loading="lazy" />
+            <div class="branch-card__content"><span class="branch-card__city">İstanbul · Şişli</span><h3 class="branch-card__title">Nişantaşı</h3><div class="branch-card__meta"><span>Kahve · Dünya mutfağı · İmza kokteyller</span><a class="icon-button" href="https://federal.coffee/pages/federalnisantasi" target="_blank" rel="noreferrer" aria-label="Federal Nişantaşı detayları">↗</a></div></div>
+          </article>
+
+          <article class="branch-card interactive" data-reveal>
+            <img src="assets/kordon.webp" alt="Federal Çanakkale Kordon şubesi" loading="lazy" />
+            <div class="branch-card__content"><span class="branch-card__city">Çanakkale · 2024</span><h3 class="branch-card__title">Kordon</h3><div class="branch-card__meta"><span>Denizle iç içe · Modern ve doğal tasarım</span><a class="icon-button" href="https://federal.coffee/pages/federalkordon" target="_blank" rel="noreferrer" aria-label="Federal Kordon detayları">↗</a></div></div>
+          </article>
+
+          <article class="branch-card interactive" data-reveal>
+            <img src="assets/bilkent.webp" alt="Federal Bilkent şubesi" loading="lazy" />
+            <div class="branch-card__content"><span class="branch-card__city">Ankara · 2017</span><h3 class="branch-card__title">Bilkent</h3><div class="branch-card__meta"><span>Nitelikli kahve · Yemek · Miksoloji</span><a class="icon-button" href="https://federal.coffee/pages/federalbilkent" target="_blank" rel="noreferrer" aria-label="Federal Bilkent detayları">↗</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services__head" data-reveal>
+          <div class="eyebrow">Federal dünyası</div>
+          <h2 class="section-title">Kahve kültürünü büyüten üç alan.</h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card interactive" data-reveal>
+            <span class="service-card__number">01 · Akademi</span><div class="service-card__art" aria-hidden="true"></div><h3 class="service-card__title">Barista Akademisi</h3>
+            <div class="service-card__text"><p>Kahve bilgisini demleme, tadım ve uygulamalı eğitimlerle yeni nesil profesyonellere aktaran Federal Akademi.</p><a class="icon-button" href="https://federal.coffee/pages/federal-akademi" target="_blank" rel="noreferrer" aria-label="Federal Akademi">↗</a></div>
+          </article>
+
+          <article class="service-card interactive" data-reveal>
+            <span class="service-card__number">02 · Kurumsal</span><div class="service-card__art" aria-hidden="true"></div><h3 class="service-card__title">Markalara Özel Deneyim</h3>
+            <div class="service-card__text"><p>Atölyeler, özel hediye kutuları ve kurumlara göre tasarlanan kahve deneyimleri.</p><a class="icon-button" href="https://federal.coffee/pages/kurumsal" target="_blank" rel="noreferrer" aria-label="Kurumsal deneyim">↗</a></div>
+          </article>
+
+          <article class="service-card interactive" data-reveal>
+            <span class="service-card__number">03 · Franchise</span><div class="service-card__art" aria-hidden="true"></div><h3 class="service-card__title">Federal’i Şehrine Taşı</h3>
+            <div class="service-card__text"><p>Espresso Bar, Coffee & Food veya kahve, yemek ve kokteyl odağındaki Federal konseptleri.</p><a class="icon-button" href="https://federal.coffee/pages/franchise" target="_blank" rel="noreferrer" aria-label="Franchise başvurusu">↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="container newsletter__grid">
+        <div data-reveal="left"><div class="eyebrow">Federal’den haberdar ol</div><h2 class="section-title">Yeni çekirdek. Yeni şube. Yeni hikâye.</h2></div>
+        <form class="newsletter__form" id="newsletterForm" data-reveal="right">
+          <div class="newsletter__input-wrap"><input class="newsletter__input" id="newsletterEmail" type="email" placeholder="E-posta adresin" required aria-label="E-posta adresi" /><button class="icon-button interactive" type="submit" aria-label="Bültene kaydol">→</button></div>
+          <p class="newsletter__note">Kaydolarak Federal Coffee Company’nin kampanya ve duyurularını almayı kabul edersin. Bu konsept formu demo amaçlıdır.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div><img class="footer__logo" src="assets/logo.webp" alt="Federal" /><p class="footer__address">Nişantaşı Ihlamur Yolu Sokak No:85, 34343 Şişli / İstanbul<br />Australian Coffee Roasters · Est. 2015</p></div>
+        <div class="footer__links">
+          <div class="footer__group"><h3>Keşfet</h3><a href="#products">Kahveler</a><a href="#branches">Şubeler</a><a href="#selector">Kahveni Bul</a><a href="https://federal.coffee/urunler" target="_blank" rel="noreferrer">Online Mağaza</a></div>
+          <div class="footer__group"><h3>Federal</h3><a href="https://federal.coffee/pages/hakkimizda" target="_blank" rel="noreferrer">Hakkımızda</a><a href="https://federal.coffee/pages/franchise" target="_blank" rel="noreferrer">Franchise</a><a href="https://federal.coffee/pages/federal-akademi" target="_blank" rel="noreferrer">Akademi</a><a href="https://federal.coffee/pages/iletisim" target="_blank" rel="noreferrer">İletişim</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom"><span>© 2026 Federal Coffee Company</span><span>Konsept arayüz · Resmî marka varlıkları Federal Coffee Company’ye aittir.</span></div>
+    </div>
+  </footer>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Sepet">
+    <div class="cart-drawer__inner">
+      <div class="cart-drawer__head"><h2 class="cart-drawer__title">Sepet</h2><button class="icon-button interactive" id="cartClose" type="button" aria-label="Sepeti kapat">✕</button></div>
+      <div class="cart-drawer__items" id="cartItems"></div>
+      <div class="cart-drawer__footer"><div class="cart-total"><span>Toplam</span><span id="cartTotal">₺0</span></div><a class="button interactive" href="https://federal.coffee/urunler" target="_blank" rel="noreferrer"><span>Resmî mağazada tamamla</span></a></div>
+    </div>
+  </aside>
+
+  <div class="product-modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="product-modal__backdrop" data-modal-close></div>
+    <div class="product-modal__dialog">
+      <button class="product-modal__close interactive" type="button" data-modal-close aria-label="Ürün detayını kapat">✕</button>
+      <div class="product-modal__visual" id="modalVisual"><img id="modalImage" src="assets/melbourne.webp" alt="" /></div>
+      <div class="product-modal__content">
+        <span class="product-modal__origin" id="modalOrigin"></span>
+        <h2 class="product-modal__title" id="modalTitle"></h2>
+        <p class="product-modal__desc" id="modalDescription"></p>
+        <div class="product-modal__meta"><div><small>Tadım notları</small><strong id="modalNotes"></strong></div><div><small>Fiyat</small><strong id="modalPrice"></strong></div></div>
+        <div class="product-modal__actions"><button class="button interactive" type="button" id="modalAdd"><span>Sepete ekle</span></button><a class="button button--ghost interactive" id="modalOfficialLink" href="https://federal.coffee/urunler" target="_blank" rel="noreferrer"><span>Resmî sayfa</span></a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = {
+      kenya: {
+        id: "kenya",
+        name: "Kenya AA",
+        origin: "Kenya · Ruiri II",
+        notes: "Canlı · Meyvemsi · Fermente",
+        price: 720,
+        image: "assets/kenya.webp",
+        accent: "#ef5a2f",
+        description: "Anaerobik fermantasyonun canlı meyvemsi karakterini öne çıkaran, parlak asiditeye ve uzun bir bitişe sahip özel seri.",
+        link: "https://federal.coffee/"
+      },
+      colombia: {
+        id: "colombia",
+        name: "Colombia Supremo",
+        origin: "Colombia · Supremo",
+        notes: "Kakao · Karamel · Dengeli",
+        price: 720,
+        image: "assets/colombia.webp",
+        accent: "#b56834",
+        description: "Kakao ve karamel tatlılığını dengeli bir gövdeyle buluşturan, espresso ve filtre demlemeye uyumlu anaerobik seri.",
+        link: "https://federal.coffee/"
+      },
+      melbourne: {
+        id: "melbourne",
+        name: "Melbourne Blend",
+        origin: "Doğu Afrika · Orta Amerika",
+        notes: "Çikolata · Çiçek · Yumuşak",
+        price: 590,
+        image: "assets/melbourne.webp",
+        accent: "#c3561d",
+        description: "Çikolata ve çiçek notalarını yumuşak içimle bir araya getiren, günlük espresso ritüeline göre tasarlanmış Federal harmanı.",
+        link: "https://federal.coffee/"
+      },
+      nomad: {
+        id: "nomad",
+        name: "Nomad Blend",
+        origin: "Federal harmanı",
+        notes: "Yoğun · Tatlı · Dengeli",
+        price: 665,
+        image: "assets/nomad.webp",
+        accent: "#242231",
+        description: "Dengeli asidite, belirgin tatlılık ve tok gövde arayanlar için hazırlanan çok yönlü Federal harmanı.",
+        link: "https://federal.coffee/"
+      },
+      filter: {
+        id: "filter",
+        name: "Filtre Blend",
+        origin: "Filtre demleme",
+        notes: "Temiz · Dengeli · Günlük",
+        price: 560,
+        image: "assets/filter.webp",
+        accent: "#d5aa54",
+        description: "V60, Chemex ve klasik filtre demleme yöntemlerinde temiz, kolay içimli ve dengeli bir fincan için hazırlanmıştır.",
+        link: "https://federal.coffee/filtre-blend?Gramaj=250-gr"
+      },
+      decaf: {
+        id: "decaf",
+        name: "Bolivia Decaf",
+        origin: "Bolivia · Decaf",
+        notes: "Kafeinsiz · Yumuşak · Tatlı",
+        price: 725,
+        image: "assets/decaf.webp",
+        accent: "#95558e",
+        description: "Kafeinsiz seçenlerin lezzetten vazgeçmemesi için yumuşak gövdeyi ve doğal tatlılığı koruyan dengeli bir profil.",
+        link: "https://federal.coffee/"
+      }
+    };
+
+    const state = {
+      cart: JSON.parse(localStorage.getItem("federal-concept-cart") || "[]"),
+      activeModalProduct: null,
+      selectorProduct: "melbourne",
+      pointer: { x: 0, y: 0, tx: 0, ty: 0 },
+      lastScroll: 0
+    };
+
+    const qs = (selector, parent = document) => parent.querySelector(selector);
+    const qsa = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+
+    const intro = qs(".intro");
+    window.addEventListener("load", () => {
+      setTimeout(() => intro.classList.add("is-finished"), 100);
+      document.body.classList.remove("is-locked");
+    });
+
+    document.body.classList.add("is-locked");
+    setTimeout(() => {
+      intro.classList.add("is-finished");
+      document.body.classList.remove("is-locked");
+    }, 2600);
+
+    const header = qs("#siteHeader");
+    const progress = qs(".page-progress");
+
+    const updateScrollUI = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${Math.min(100, (y / Math.max(max, 1)) * 100)}%`;
+      header.classList.toggle("is-scrolled", y > 40);
+      header.classList.toggle("is-hidden", y > state.lastScroll && y > 360);
+      state.lastScroll = y;
+    };
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    const menuOverlay = qs("#menuOverlay");
+    const menuToggle = qs(".menu-toggle");
+    const menuClose = qs("#menuClose");
+
+    const setMenu = (open) => {
+      menuOverlay.classList.toggle("is-open", open);
+      menuOverlay.setAttribute("aria-hidden", String(!open));
+      menuToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("is-locked", open);
+      if (open) menuClose.focus();
+    };
+
+    menuToggle.addEventListener("click", () => setMenu(true));
+    menuClose.addEventListener("click", () => setMenu(false));
+    qsa(".menu-overlay__link").forEach(link => link.addEventListener("click", () => setMenu(false)));
+
+    const cursor = qs(".cursor");
+    const pointerFine = window.matchMedia("(pointer:fine)").matches;
+
+    if (pointerFine) {
+      window.addEventListener("mousemove", (event) => {
+        state.pointer.tx = event.clientX;
+        state.pointer.ty = event.clientY;
+        cursor.style.opacity = "1";
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => { cursor.style.opacity = "0"; });
+
+      const cursorLoop = () => {
+        state.pointer.x += (state.pointer.tx - state.pointer.x) * .18;
+        state.pointer.y += (state.pointer.ty - state.pointer.y) * .18;
+        cursor.style.transform = `translate3d(${state.pointer.x}px, ${state.pointer.y}px, 0)`;
+        requestAnimationFrame(cursorLoop);
+      };
+      cursorLoop();
+
+      qsa("a, button, .interactive").forEach(el => {
+        el.addEventListener("mouseenter", () => cursor.classList.add("is-active"));
+        el.addEventListener("mouseleave", () => cursor.classList.remove("is-active"));
+      });
+    }
+
+    const heroStage = qs("#heroStage");
+    const heroProduct = qs("#heroProduct");
+    let heroRX = 0;
+    let heroRY = 0;
+    let heroTRX = 0;
+    let heroTRY = 0;
+
+    if (pointerFine) {
+      heroStage.addEventListener("mousemove", (event) => {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - .5;
+        const ny = (event.clientY - rect.top) / rect.height - .5;
+        heroTRY = nx * 12;
+        heroTRX = ny * -10;
+      });
+      heroStage.addEventListener("mouseleave", () => { heroTRX = 0; heroTRY = 0; });
+
+      const heroLoop = () => {
+        heroRX += (heroTRX - heroRX) * .08;
+        heroRY += (heroTRY - heroRY) * .08;
+        const scrollOffset = Math.min(window.scrollY * .05, 32);
+        heroProduct.style.transform = `translate3d(0, ${scrollOffset}px, 0) rotateX(${heroRX}deg) rotateY(${heroRY}deg) rotateZ(-2deg)`;
+        requestAnimationFrame(heroLoop);
+      };
+      heroLoop();
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: .13, rootMargin: "0px 0px -5% 0px" });
+
+    qsa("[data-reveal]").forEach(el => revealObserver.observe(el));
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count || 0);
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = `${Math.round(target * eased)}+`;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: .6 });
+
+    qsa("[data-count]").forEach(el => countObserver.observe(el));
+
+    qsa(".filter-button").forEach(button => {
+      button.addEventListener("click", () => {
+        qsa(".filter-button").forEach(btn => btn.classList.remove("is-active"));
+        button.classList.add("is-active");
+        const filter = button.dataset.filter;
+        qsa(".product-card").forEach(card => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+
+    const productModal = qs("#productModal");
+    const modalVisual = qs("#modalVisual");
+    const modalImage = qs("#modalImage");
+    const modalOrigin = qs("#modalOrigin");
+    const modalTitle = qs("#modalTitle");
+    const modalDescription = qs("#modalDescription");
+    const modalNotes = qs("#modalNotes");
+    const modalPrice = qs("#modalPrice");
+    const modalAdd = qs("#modalAdd");
+    const modalOfficialLink = qs("#modalOfficialLink");
+
+    const formatPrice = value => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }).format(value);
+
+    const openProduct = (id) => {
+      const product = products[id];
+      if (!product) return;
+      state.activeModalProduct = id;
+      modalVisual.style.setProperty("--modal-accent", product.accent);
+      modalImage.src = product.image;
+      modalImage.alt = `${product.name} kahve paketi`;
+      modalOrigin.textContent = product.origin;
+      modalTitle.textContent = product.name;
+      modalDescription.textContent = product.description;
+      modalNotes.textContent = product.notes;
+      modalPrice.textContent = formatPrice(product.price);
+      modalOfficialLink.href = product.link;
+      productModal.classList.add("is-open");
+      productModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("is-locked");
+      qs(".product-modal__close").focus();
+    };
+
+    const closeProduct = () => {
+      productModal.classList.remove("is-open");
+      productModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-locked");
+    };
+
+    qsa(".product-card").forEach(card => {
+      card.addEventListener("click", event => {
+        if (event.target.closest("[data-add]")) return;
+        openProduct(card.dataset.id);
+      });
+    });
+
+    qsa("[data-modal-close]").forEach(el => el.addEventListener("click", closeProduct));
+
+    const toast = qs("#toast");
+    let toastTimer;
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+    };
+
+    const saveCart = () => {
+      localStorage.setItem("federal-concept-cart", JSON.stringify(state.cart));
+      renderCart();
+    };
+
+    const addToCart = (id) => {
+      if (!products[id]) return;
+      state.cart.push(id);
+      saveCart();
+      showToast(`${products[id].name} sepete eklendi.`);
+    };
+
+    const removeFromCart = (index) => {
+      state.cart.splice(index, 1);
+      saveCart();
+    };
+
+    const cartDrawer = qs("#cartDrawer");
+    const cartBackdrop = qs("#cartBackdrop");
+    const cartItems = qs("#cartItems");
+    const cartCount = qs("#cartCount");
+    const cartTotal = qs("#cartTotal");
+
+    const setCart = (open) => {
+      cartDrawer.classList.toggle("is-open", open);
+      cartBackdrop.classList.toggle("is-open", open);
+      cartDrawer.setAttribute("aria-hidden", String(!open));
+      document.body.classList.toggle("is-locked", open);
+      if (open) qs("#cartClose").focus();
+    };
+
+    qs("#cartButton").addEventListener("click", () => setCart(true));
+    qs("#cartClose").addEventListener("click", () => setCart(false));
+    cartBackdrop.addEventListener("click", () => setCart(false));
+
+    const renderCart = () => {
+      cartCount.textContent = state.cart.length;
+      cartCount.style.display = state.cart.length ? "grid" : "none";
+      const total = state.cart.reduce((sum, id) => sum + (products[id]?.price || 0), 0);
+      cartTotal.textContent = formatPrice(total);
+
+      if (!state.cart.length) {
+        cartItems.innerHTML = `<div class="cart-empty">Sepetin şu an boş.<br />Kendine göre bir Federal seç.</div>`;
+        return;
+      }
+
+      cartItems.innerHTML = state.cart.map((id, index) => {
+        const product = products[id];
+        return `<div class="cart-item"><img src="${product.image}" alt="" /><div><h3 class="cart-item__name">${product.name}</h3><span class="cart-item__price">${formatPrice(product.price)}</span></div><button class="cart-item__remove" type="button" data-remove="${index}" aria-label="${product.name} ürününü sepetten çıkar">✕</button></div>`;
+      }).join("");
+
+      qsa("[data-remove]", cartItems).forEach(button => {
+        button.addEventListener("click", () => removeFromCart(Number(button.dataset.remove)));
+      });
+    };
+
+    qsa("[data-add]").forEach(button => {
+      button.addEventListener("click", event => {
+        event.stopPropagation();
+        addToCart(button.dataset.add);
+      });
+    });
+
+    modalAdd.addEventListener("click", () => {
+      if (state.activeModalProduct) addToCart(state.activeModalProduct);
+    });
+
+    renderCart();
+
+    const strengthRange = qs("#strengthRange");
+    const fruitRange = qs("#fruitRange");
+    const roastRange = qs("#roastRange");
+    const strengthValue = qs("#strengthValue");
+    const fruitValue = qs("#fruitValue");
+    const roastValue = qs("#roastValue");
+    const selectorProduct = qs("#selectorProduct");
+    const selectorImage = qs("#selectorImage");
+    const selectorName = qs("#selectorName");
+    const selectorNotes = qs("#selectorNotes");
+    const matchPercent = qs("#matchPercent");
+    const selectorAdd = qs("#selectorAdd");
+
+    const describeRange = (value, labels) => value < 34 ? labels[0] : value < 67 ? labels[1] : labels[2];
+
+    const chooseCoffee = (strength, fruit, roast) => {
+      if (fruit > 68) return "kenya";
+      if (strength < 30 && roast < 48) return "decaf";
+      if (strength > 72 && roast > 58) return "nomad";
+      if (fruit < 35 && strength < 58) return "melbourne";
+      if (roast < 36) return "filter";
+      return "colombia";
+    };
+
+    const updateSelector = () => {
+      const strength = Number(strengthRange.value);
+      const fruit = Number(fruitRange.value);
+      const roast = Number(roastRange.value);
+      strengthValue.textContent = describeRange(strength, ["Hafif", "Orta", "Yoğun"]);
+      fruitValue.textContent = describeRange(fruit, ["Düşük", "Dengeli", "Belirgin"]);
+      roastValue.textContent = describeRange(roast, ["Açık", "Orta", "Koyu"]);
+
+      const id = chooseCoffee(strength, fruit, roast);
+      const product = products[id];
+      const score = Math.max(84, Math.min(98, 100 - Math.round(Math.abs(50 - strength) * .08 + Math.abs(48 - roast) * .05)));
+      matchPercent.textContent = `%${score} eşleşme`;
+
+      if (state.selectorProduct !== id) {
+        selectorProduct.classList.add("is-changing");
+        setTimeout(() => {
+          selectorImage.src = product.image;
+          selectorImage.alt = `${product.name} kahve paketi`;
+          selectorName.textContent = product.name;
+          selectorNotes.textContent = product.notes;
+          state.selectorProduct = id;
+          selectorProduct.classList.remove("is-changing");
+        }, 250);
+      }
+    };
+
+    [strengthRange, fruitRange, roastRange].forEach(range => range.addEventListener("input", updateSelector));
+    selectorAdd.addEventListener("click", () => addToCart(state.selectorProduct));
+    updateSelector();
+
+    const experienceImage = qs("#experienceImage");
+    qsa(".experience-card").forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        const src = card.dataset.experienceImage;
+        if (experienceImage.getAttribute("src") === src) return;
+        experienceImage.animate([{ opacity: .15, transform: "scale(1.1)" }, { opacity: .5, transform: "scale(1.08)" }], { duration: 450, easing: "ease" });
+        experienceImage.src = src;
+      });
+    });
+
+    const experienceSection = qs(".experience");
+    window.addEventListener("scroll", () => {
+      const rect = experienceSection.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      experienceImage.style.transform = `scale(1.08) translate3d(0, ${(progress - .5) * 46}px, 0)`;
+    }, { passive: true });
+
+    qs("#newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = qs("#newsletterEmail").value.trim();
+      if (!email) return;
+      showToast("E-posta kaydın alındı. Bu form konsept amaçlıdır.");
+      event.target.reset();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (productModal.classList.contains("is-open")) closeProduct();
+      if (cartDrawer.classList.contains("is-open")) setCart(false);
+      if (menuOverlay.classList.contains("is-open")) setMenu(false);
+    });
+  </script>
+</body>
+</html>
